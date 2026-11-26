@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "c:foods/fish/raw"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp"
+    },
+    "R": {
+      "tag": "c:crops/rice"
+    }
+  },
+  "pattern": [
+    "FFF",
+    "RRR",
+    "KKK"
+  ],
+  "result": {
+    "count": 8,
+    "id": "thermal:sushi_maki"
+  }
+}

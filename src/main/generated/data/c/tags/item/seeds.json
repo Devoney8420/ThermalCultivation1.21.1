@@ -1,0 +1,23 @@
+{
+  "values": [
+    "#c:seeds/amaranth",
+    "#c:seeds/barley",
+    "#c:seeds/bell_pepper",
+    "#c:seeds/coffee",
+    "#c:seeds/corn",
+    "#c:seeds/eggplant",
+    "#c:seeds/flax",
+    "#c:seeds/frost_melon",
+    "#c:seeds/green_bean",
+    "#c:seeds/hops",
+    "#c:seeds/onion",
+    "#c:seeds/peanut",
+    "#c:seeds/radish",
+    "#c:seeds/rice",
+    "#c:seeds/sadiroot",
+    "#c:seeds/spinach",
+    "#c:seeds/strawberry",
+    "#c:seeds/tea",
+    "#c:seeds/tomato"
+  ]
+}

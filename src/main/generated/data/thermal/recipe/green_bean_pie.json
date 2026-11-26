@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "minecraft:egg"
+    },
+    "G": {
+      "tag": "c:crops/green_bean"
+    },
+    "M": {
+      "item": "minecraft:brown_mushroom"
+    },
+    "O": {
+      "tag": "c:crops/onion"
+    },
+    "W": {
+      "tag": "c:crops/wheat"
+    }
+  },
+  "pattern": [
+    "GMG",
+    "OEO",
+    " W "
+  ],
+  "result": {
+    "count": 1,
+    "id": "thermal:green_bean_pie"
+  }
+}

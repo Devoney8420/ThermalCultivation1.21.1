@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "thermal:cheese_wedge"
+    },
+    "M": {
+      "tag": "c:foods/meat/cooked"
+    },
+    "O": {
+      "tag": "c:crops/onion"
+    },
+    "P": {
+      "tag": "c:crops/bell_pepper"
+    },
+    "R": {
+      "tag": "c:crops/rice"
+    }
+  },
+  "pattern": [
+    " C ",
+    "OMR",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "thermal:stuffed_pepper"
+  }
+}

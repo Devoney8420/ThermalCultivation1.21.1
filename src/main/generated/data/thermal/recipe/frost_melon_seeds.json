@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thermal:frost_melon_slice"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "thermal:frost_melon_seeds"
+  }
+}

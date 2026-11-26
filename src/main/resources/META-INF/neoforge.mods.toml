@@ -1,0 +1,47 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+issueTrackerURL = "https://github.com/cofh/feedback"
+license = "CoFH - Don't Be A Jerk (Learn, Don't Steal)"
+
+[[mods]]
+modId = "thermal_cultivation"
+version = "${mod_version}"
+displayName = "Thermal Cultivation"
+updateJSONURL = "https://raw.github.com/cofh/version/main/thermal/update_cultivation.json"
+displayURL = "https://teamcofh.com/"
+logoFile = "thermal_cultivation.png"
+itemIcon = "thermal:flax"
+credits = "Team CoFH"
+authors = "King Lemming"
+description = '''
+Thermal gets agrarian!
+
+Contains the "farm" of the Thermal Series - various crops, foods, and associated gadgetry.
+'''
+[[dependencies.thermal_cultivation]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${mc_version}]"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.thermal_cultivation]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version},)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.thermal_cultivation]]
+modId = "cofh_core"
+type = "required"
+versionRange = "${cofh_core_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.thermal_cultivation]]
+modId = "thermal"
+type = "required"
+versionRange = "${thermal_core_version_range}"
+ordering = "AFTER"
+side = "BOTH"

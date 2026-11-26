@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "tag": "c:crops/wheat"
+      },
+      {
+        "tag": "c:crops/amaranth"
+      },
+      {
+        "tag": "c:crops/barley"
+      }
+    ],
+    [
+      {
+        "tag": "c:crops/wheat"
+      },
+      {
+        "tag": "c:crops/amaranth"
+      },
+      {
+        "tag": "c:crops/barley"
+      }
+    ],
+    {
+      "item": "thermal:wrench"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "thermal:flour"
+  }
+}

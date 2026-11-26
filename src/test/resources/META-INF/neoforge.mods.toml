@@ -1,0 +1,15 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "CoFH - Don't Be A Jerk (Learn, Don't Steal)"
+
+[[mods]]
+modId = "thermal_cultivation_tests"
+version = "1"
+displayName = "Thermal Cultivation Tests"
+
+[[dependencies.thermal_cultivation_tests]]
+modId = "thermal_cultivation"
+type = "required"
+versionRange = "[11.0.2,11.1.0)"
+ordering = "AFTER"
+side = "BOTH"
