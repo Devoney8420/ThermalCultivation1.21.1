@@ -1,7 +1,0 @@
-{
-  "type": "thermal:gourmand_fuel",
-  "ingredient": {
-    "item": "thermal:onion_block"
-  },
-  "energy": 16000
-}

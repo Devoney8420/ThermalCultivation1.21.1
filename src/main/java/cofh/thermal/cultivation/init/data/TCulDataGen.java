@@ -4,13 +4,13 @@ import cofh.thermal.cultivation.init.data.providers.*;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import static cofh.lib.util.constants.ModIds.ID_THERMAL_CULTIVATION;
 
-@Mod.EventBusSubscriber (bus = Mod.EventBusSubscriber.Bus.MOD, modid = ID_THERMAL_CULTIVATION)
+@EventBusSubscriber(modid = ID_THERMAL_CULTIVATION)
 public class TCulDataGen {
 
     @SubscribeEvent
@@ -25,8 +25,8 @@ public class TCulDataGen {
         gen.addProvider(event.includeServer(), new TCulTagsProvider.Item(output, event.getLookupProvider(), blockTags.contentsGetter(), exFileHelper));
         gen.addProvider(event.includeServer(), new TCulTagsProvider.Fluid(output, event.getLookupProvider(), exFileHelper));
 
-        gen.addProvider(event.includeServer(), new TCulLootTableProvider(output));
-        gen.addProvider(event.includeServer(), new TCulRecipeProvider(output));
+        gen.addProvider(event.includeServer(), new TCulLootTableProvider(output, event.getLookupProvider()));
+        gen.addProvider(event.includeServer(), new TCulRecipeProvider(output, event.getLookupProvider()));
 
         gen.addProvider(event.includeClient(), new TCulBlockStateProvider(output, exFileHelper));
         gen.addProvider(event.includeClient(), new TCulItemModelProvider(output, exFileHelper));

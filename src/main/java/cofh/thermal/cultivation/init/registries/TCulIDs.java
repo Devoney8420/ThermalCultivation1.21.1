@@ -103,12 +103,12 @@ public class TCulIDs {
 
     private static ResourceKey<Block> createBlockKey(String key) {
 
-        return ResourceKey.create(Registries.BLOCK, new ResourceLocation(key));
+        return ResourceKey.create(Registries.BLOCK, ResourceLocation.parse(key));
     }
 
     private static ResourceKey<Item> createItemKey(String key) {
 
-        return ResourceKey.create(Registries.ITEM, new ResourceLocation(key));
+        return ResourceKey.create(Registries.ITEM, ResourceLocation.parse(key));
     }
 
 }

@@ -41,7 +41,7 @@ public class FortuneCookieItem extends ItemCoFH {
 
         super.finishUsingItem(stack, worldIn, entity);
 
-        if (Utils.isServerWorld(worldIn) && !entity.hasEffect(FORTUNE_REVEALED.get()) && entity instanceof Player player) {
+        if (Utils.isServerWorld(worldIn) && !entity.hasEffect(FORTUNE_REVEALED) && entity instanceof Player player) {
             if (badLuckChance > 0 && worldIn.random.nextInt(badLuckChance) == 0) {
                 ProxyUtils.setOverlayMessage(player, Component.translatable("info.thermal.fortune_cookie_bad_luck." + worldIn.random.nextInt(5)));
                 entity.addEffect(new MobEffectInstance(MobEffects.UNLUCK, duration, worldIn.random.nextInt(maxBadLuck), false, false));
@@ -49,7 +49,7 @@ public class FortuneCookieItem extends ItemCoFH {
                 ProxyUtils.setOverlayMessage(player, Component.translatable("info.thermal.fortune_cookie_luck." + worldIn.random.nextInt(5)));
                 entity.addEffect(new MobEffectInstance(MobEffects.LUCK, duration, worldIn.random.nextInt(maxLuck), false, false));
             }
-            entity.addEffect(new MobEffectInstance(FORTUNE_REVEALED.get(), duration, 0, false, false));
+            entity.addEffect(new MobEffectInstance(FORTUNE_REVEALED, duration, 0, false, false));
 
             player.getCooldowns().addCooldown(this, 20);
         }

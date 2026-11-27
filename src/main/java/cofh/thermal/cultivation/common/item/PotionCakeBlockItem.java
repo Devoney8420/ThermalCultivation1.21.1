@@ -3,18 +3,16 @@ package cofh.thermal.cultivation.common.item;
 import cofh.core.common.item.BlockItemCoFH;
 import cofh.core.util.ProxyUtils;
 import cofh.lib.api.item.IColorableItem;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.util.FastColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.alchemy.PotionUtils;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.block.Block;
 
-import javax.annotation.Nullable;
 import java.util.List;
-
-import static cofh.core.util.helpers.FluidHelper.addPotionTooltip;
 
 public class PotionCakeBlockItem extends BlockItemCoFH implements IColorableItem {
 
@@ -26,15 +24,15 @@ public class PotionCakeBlockItem extends BlockItemCoFH implements IColorableItem
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level worldIn, List<Component> tooltip, TooltipFlag flagIn) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
 
-        addPotionTooltip(PotionUtils.getMobEffects(stack), tooltip, 0.25F);
+        contents(stack).addPotionTooltip(tooltip::add, 0.25F, context.tickRate());
     }
 
     @Override
     public boolean isFoil(ItemStack stack) {
 
-        return super.isFoil(stack) || !PotionUtils.getMobEffects(stack).isEmpty();
+        return super.isFoil(stack) || contents(stack).hasEffects();
     }
 
     // region IColorableItem
@@ -42,13 +40,15 @@ public class PotionCakeBlockItem extends BlockItemCoFH implements IColorableItem
     public int getColor(ItemStack item, int colorIndex) {
 
         if (colorIndex == 1) {
-            List<MobEffectInstance> effects = PotionUtils.getMobEffects(item);
-            if (!effects.isEmpty()) {
-                return PotionUtils.getColor(effects);
-            }
-            return 0xF800F8;
+            var contents = contents(item);
+            return FastColor.ARGB32.opaque(contents.hasEffects() || contents.customColor().isPresent() ? contents.getColor() : 0xF800F8);
         }
-        return 0xFFFFFF;
+        return 0xFFFFFFFF;
+    }
+
+    private static PotionContents contents(ItemStack stack) {
+
+        return stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
     }
     // endregion
 }

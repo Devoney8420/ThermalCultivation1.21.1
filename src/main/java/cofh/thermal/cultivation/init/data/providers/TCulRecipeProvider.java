@@ -3,6 +3,7 @@ package cofh.thermal.cultivation.init.data.providers;
 import cofh.lib.init.data.RecipeProviderCoFH;
 import cofh.lib.init.tags.ItemTagsCoFH;
 import cofh.thermal.cultivation.init.registries.TCulTags;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
@@ -13,6 +14,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 
+import java.util.concurrent.CompletableFuture;
+
 import static cofh.lib.util.constants.ModIds.ID_THERMAL;
 import static cofh.thermal.core.ThermalCore.ITEMS;
 import static cofh.thermal.core.util.RegistrationHelper.*;
@@ -22,9 +25,9 @@ import static net.minecraft.data.recipes.RecipeCategory.*;
 
 public class TCulRecipeProvider extends RecipeProviderCoFH {
 
-    public TCulRecipeProvider(PackOutput output) {
+    public TCulRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 
-        super(output, ID_THERMAL);
+        super(output, ID_THERMAL, registries);
     }
 
     @Override
@@ -44,12 +47,12 @@ public class TCulRecipeProvider extends RecipeProviderCoFH {
                 .save(recipeOutput);
 
         ShapedRecipeBuilder.shaped(TOOLS, reg.get(ID_JAR), 8)
-                .define('G', Tags.Items.GLASS)
+                .define('G', Tags.Items.GLASS_BLOCKS)
                 .define('P', ItemTags.PLANKS)
                 .pattern("PP")
                 .pattern("GG")
                 .pattern("GG")
-                .unlockedBy("has_glass", has(Tags.Items.GLASS))
+                .unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS))
                 .save(recipeOutput, ID_THERMAL + ":jar_8");
 
 

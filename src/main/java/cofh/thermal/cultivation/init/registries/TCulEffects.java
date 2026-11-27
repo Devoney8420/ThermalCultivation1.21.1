@@ -1,10 +1,9 @@
 package cofh.thermal.cultivation.init.registries;
 
 import cofh.core.common.effect.NeutralMobEffect;
+import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-
-import java.util.function.Supplier;
 
 import static cofh.thermal.core.ThermalCore.EFFECTS;
 import static cofh.thermal.cultivation.init.registries.TCulIDs.ID_EFFECT_FORTUNE_REVEALED;
@@ -19,6 +18,6 @@ public class TCulEffects {
 
     }
 
-    public static final Supplier<MobEffect> FORTUNE_REVEALED = EFFECTS.register(ID_EFFECT_FORTUNE_REVEALED, () -> new NeutralMobEffect(MobEffectCategory.NEUTRAL, 0x888888));
+    public static final Holder<MobEffect> FORTUNE_REVEALED = EFFECTS.register(ID_EFFECT_FORTUNE_REVEALED, () -> new NeutralMobEffect(MobEffectCategory.NEUTRAL, 0x888888));
 
 }

@@ -8,20 +8,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.PlantType;
 
 import static cofh.lib.util.constants.BlockStatePropertiesCoFH.AGE_0_6;
 
 public class AmaranthCrop extends CropBlockTall {
 
-    public AmaranthCrop(Properties builder, PlantType type, int growLight, float growMod) {
-
-        super(builder, type, growLight, growMod);
-    }
-
     public AmaranthCrop(Properties builder, int growLight, float growMod) {
 
-        super(builder, PlantType.CROP, growLight, growMod);
+        super(builder, growLight, growMod);
     }
 
     public AmaranthCrop(Properties builder) {

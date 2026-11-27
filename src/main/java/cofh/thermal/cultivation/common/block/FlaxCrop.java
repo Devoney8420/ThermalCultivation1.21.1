@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.PlantType;
 
 import static cofh.lib.util.constants.BlockStatePropertiesCoFH.AGE_0_6;
 
@@ -25,14 +24,9 @@ public class FlaxCrop extends CropBlockTall {
             Block.box(0.0D, 0.0D, 0.0D, 16.0D, 16.0D, 16.0D),
             Block.box(0.0D, 0.0D, 0.0D, 16.0D, 16.0D, 16.0D)};
 
-    public FlaxCrop(Properties builder, PlantType type, int growLight, float growMod) {
-
-        super(builder, type, growLight, growMod);
-    }
-
     public FlaxCrop(Properties builder, int growLight, float growMod) {
 
-        super(builder, PlantType.CROP, growLight, growMod);
+        super(builder, growLight, growMod);
     }
 
     public FlaxCrop(Properties builder) {

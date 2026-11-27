@@ -3,6 +3,7 @@ package cofh.thermal.cultivation.common.loot;
 import cofh.lib.util.random.WeightedRandomDrop;
 import cofh.thermal.cultivation.common.config.ThermalCropConfig;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.util.random.WeightedRandom;
@@ -21,7 +22,7 @@ import static cofh.thermal.core.ThermalCore.ITEMS;
 
 public class GrassLootModifier extends LootModifier {
 
-    public static final Codec<GrassLootModifier> CODEC = RecordCodecBuilder.create(inst -> LootModifier.codecStart(inst).and(
+    public static final MapCodec<GrassLootModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> LootModifier.codecStart(inst).and(
                     Codec.STRING.listOf().fieldOf("seeds").forGetter(m -> m.seeds))
             .apply(inst, GrassLootModifier::new));
 
@@ -72,7 +73,7 @@ public class GrassLootModifier extends LootModifier {
     }
 
     @Override
-    public Codec<? extends IGlobalLootModifier> codec() {
+    public MapCodec<? extends IGlobalLootModifier> codec() {
 
         return CODEC;
     }

@@ -3,6 +3,10 @@ package cofh.thermal.cultivation.init.data.tables;
 import cofh.lib.init.data.loot.BlockLootSubProviderCoFH;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.world.item.Item;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -25,6 +29,14 @@ import static cofh.thermal.core.util.RegistrationHelper.*;
 import static cofh.thermal.cultivation.init.registries.TCulIDs.*;
 
 public class TCulBlockLootTables extends BlockLootSubProviderCoFH {
+
+    private final Holder<Enchantment> fortune;
+
+    public TCulBlockLootTables(HolderLookup.Provider registries) {
+
+        super(registries);
+        fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+    }
 
     @Override
     protected void generate() {
@@ -63,7 +75,7 @@ public class TCulBlockLootTables extends BlockLootSubProviderCoFH {
                         applyExplosionDecay(regBlocks.get(ID_FROST_MELON),
                                 LootItem.lootTableItem(regItems.get(ID_FROST_MELON_SLICE))
                                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(3.0F, 7.0F)))
-                                        .apply(ApplyBonusCount.addUniformBonusCount(Enchantments.BLOCK_FORTUNE))
+                                        .apply(ApplyBonusCount.addUniformBonusCount(fortune))
                                         .apply(LimitCount.limitCount(IntRange.upperBound(9))))));
 
         add(regBlocks.get(ID_FROST_MELON_STEM),
@@ -138,7 +150,7 @@ public class TCulBlockLootTables extends BlockLootSubProviderCoFH {
                         .add(LootItem.lootTableItem(crop)
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F))
                                         .when(harvestAge))
-                                .apply(ApplyBonusCount.addUniformBonusCount(Enchantments.BLOCK_FORTUNE)
+                                .apply(ApplyBonusCount.addUniformBonusCount(fortune)
                                         .when(harvestAge))
                         )
                 ));

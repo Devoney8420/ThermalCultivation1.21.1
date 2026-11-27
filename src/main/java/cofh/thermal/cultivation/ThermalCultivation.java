@@ -1,20 +1,21 @@
 package cofh.thermal.cultivation;
 
+import cofh.lib.common.fluid.FluidContainerItemWrapper;
 import cofh.thermal.cultivation.common.config.TCulToolConfig;
 import cofh.thermal.cultivation.common.config.ThermalCropConfig;
 import cofh.thermal.cultivation.common.config.ThermalFoodConfig;
 import cofh.thermal.cultivation.common.loot.GrassLootModifier;
+import cofh.thermal.cultivation.common.item.WateringCanItem;
 import cofh.thermal.cultivation.init.registries.TCulBlockEntities;
 import cofh.thermal.cultivation.init.registries.TCulBlocks;
 import cofh.thermal.cultivation.init.registries.TCulEffects;
 import cofh.thermal.cultivation.init.registries.TCulItems;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 import static cofh.lib.util.FlagManager.setFlag;
 import static cofh.lib.util.constants.ModIds.ID_THERMAL_CULTIVATION;
@@ -36,7 +37,7 @@ public class ThermalCultivation {
                 .addServerConfig(new TCulToolConfig());
 
         modEventBus.addListener(this::commonSetup);
-        modEventBus.addListener(this::clientSetup);
+        modEventBus.addListener(this::registerCapabilities);
 
         TCulBlocks.register();
         TCulItems.register();
@@ -70,46 +71,11 @@ public class ThermalCultivation {
         event.enqueueWork(TCulBlocks::setup);
     }
 
-    private void clientSetup(final FMLClientSetupEvent event) {
+    private void registerCapabilities(RegisterCapabilitiesEvent event) {
 
-        event.enqueueWork(this::registerRenderLayers);
+        var can = (WateringCanItem) ITEMS.get(ID_WATERING_CAN);
+        event.registerItem(Capabilities.FluidHandler.ITEM,
+                (stack, context) -> new FluidContainerItemWrapper(stack, can), can);
     }
-    // endregion
 
-    // region HELPERS
-    private void registerRenderLayers() {
-
-        RenderType cutout = RenderType.cutout();
-
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_AMARANTH), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_BARLEY), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_CORN), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_FLAX), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_ONION), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_RADISH), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_RICE), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_SADIROOT), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_SPINACH), cutout);
-
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_BELL_PEPPER), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_EGGPLANT), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_GREEN_BEAN), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_PEANUT), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_STRAWBERRY), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_TOMATO), cutout);
-
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_COFFEE), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_TEA), cutout);
-
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_GLOWSTONE_MUSHROOM), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_GUNPOWDER_MUSHROOM), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_REDSTONE_MUSHROOM), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_SLIME_MUSHROOM), cutout);
-
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_FROST_MELON_STEM), cutout);
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_FROST_MELON_STEM_ATTACHED), cutout);
-
-        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_POTION_CAKE), cutout);
-    }
-    // endregion
 }

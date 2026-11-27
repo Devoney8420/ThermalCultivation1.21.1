@@ -31,9 +31,9 @@ public class JarredItem extends ItemCoFH {
         if (stack.isEmpty()) {
             return new ItemStack(ITEMS.get(ID_JAR));
         } else {
-            if (entity instanceof Player player && !((Player) entity).abilities.instabuild) {
+            if (entity instanceof Player player && !player.getAbilities().instabuild) {
                 ItemStack itemstack = new ItemStack(ITEMS.get(ID_JAR));
-                if (!player.inventory.add(itemstack)) {
+                if (!player.getInventory().add(itemstack)) {
                     player.drop(itemstack, false);
                 }
             }

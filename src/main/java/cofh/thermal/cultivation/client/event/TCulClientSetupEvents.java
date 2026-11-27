@@ -1,20 +1,23 @@
 package cofh.thermal.cultivation.client.event;
 
-import cofh.core.util.ProxyUtils;
 import cofh.thermal.cultivation.common.block.entity.PotionCakeBlockEntity;
 import net.minecraft.client.color.block.BlockColors;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 import static cofh.lib.util.constants.ModIds.ID_THERMAL_CULTIVATION;
 import static cofh.thermal.core.ThermalCore.BLOCKS;
 import static cofh.thermal.cultivation.init.registries.TCulIDs.*;
+import static cofh.thermal.lib.util.ThermalIDs.*;
 
-@Mod.EventBusSubscriber (value = Dist.CLIENT, modid = ID_THERMAL_CULTIVATION, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(value = Dist.CLIENT, modid = ID_THERMAL_CULTIVATION)
 public class TCulClientSetupEvents {
 
     private TCulClientSetupEvents() {
@@ -36,8 +39,8 @@ public class TCulClientSetupEvents {
         }, BLOCKS.get(ID_FROST_MELON_STEM));
 
         colors.register((state, reader, pos, tintIndex) -> {
-            if (pos != null) {
-                BlockEntity tile = ProxyUtils.getClientWorld().getBlockEntity(pos);
+            if (reader != null && pos != null) {
+                BlockEntity tile = reader.getBlockEntity(pos);
                 if (tile instanceof PotionCakeBlockEntity) {
                     return ((PotionCakeBlockEntity) tile).getColor();
                 }
@@ -46,4 +49,44 @@ public class TCulClientSetupEvents {
         }, BLOCKS.get(ID_POTION_CAKE));
     }
 
+    @SubscribeEvent
+    public static void clientSetup(FMLClientSetupEvent event) {
+
+        event.enqueueWork(TCulClientSetupEvents::registerRenderLayers);
+    }
+
+    private static void registerRenderLayers() {
+
+        RenderType cutout = RenderType.cutout();
+
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_AMARANTH), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_BARLEY), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_CORN), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_FLAX), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_ONION), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_RADISH), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_RICE), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_SADIROOT), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_SPINACH), cutout);
+
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_BELL_PEPPER), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_EGGPLANT), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_GREEN_BEAN), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_PEANUT), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_STRAWBERRY), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_TOMATO), cutout);
+
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_COFFEE), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_TEA), cutout);
+
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_GLOWSTONE_MUSHROOM), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_GUNPOWDER_MUSHROOM), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_REDSTONE_MUSHROOM), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_SLIME_MUSHROOM), cutout);
+
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_FROST_MELON_STEM), cutout);
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_FROST_MELON_STEM_ATTACHED), cutout);
+
+        ItemBlockRenderTypes.setRenderLayer(BLOCKS.get(ID_POTION_CAKE), cutout);
+    }
 }

@@ -65,62 +65,62 @@ public class TCulBlocks {
         {
             float chance = 0.65F;
 
-            ComposterBlock.add(chance, ITEMS.get(ID_AMARANTH));
-            ComposterBlock.add(chance, ITEMS.get(ID_BARLEY));
-            ComposterBlock.add(chance, ITEMS.get(ID_CORN));
-            ComposterBlock.add(chance, ITEMS.get(ID_FLAX));
-            ComposterBlock.add(chance, ITEMS.get(ID_ONION));
-            ComposterBlock.add(chance, ITEMS.get(ID_RADISH));
-            ComposterBlock.add(chance, ITEMS.get(ID_RICE));
-            ComposterBlock.add(chance, ITEMS.get(ID_SADIROOT));
-            ComposterBlock.add(chance, ITEMS.get(ID_SPINACH));
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_AMARANTH), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_BARLEY), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_CORN), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_FLAX), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_ONION), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_RADISH), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_RICE), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_SADIROOT), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_SPINACH), chance);
 
-            ComposterBlock.add(chance, ITEMS.get(ID_BELL_PEPPER));
-            ComposterBlock.add(chance, ITEMS.get(ID_EGGPLANT));
-            ComposterBlock.add(chance, ITEMS.get(ID_GREEN_BEAN));
-            ComposterBlock.add(chance, ITEMS.get(ID_PEANUT));
-            ComposterBlock.add(chance, ITEMS.get(ID_STRAWBERRY));
-            ComposterBlock.add(chance, ITEMS.get(ID_TOMATO));
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_BELL_PEPPER), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_EGGPLANT), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_GREEN_BEAN), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_PEANUT), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_STRAWBERRY), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_TOMATO), chance);
 
-            ComposterBlock.add(chance, ITEMS.get(ID_COFFEE));
-            ComposterBlock.add(chance, ITEMS.get(ID_TEA));
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_COFFEE), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_TEA), chance);
 
-            ComposterBlock.add(chance, ITEMS.get(ID_FROST_MELON));
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_FROST_MELON), chance);
         }
         {
             float chance = 0.5F;
 
-            ComposterBlock.add(chance, ITEMS.get(ID_FROST_MELON_SLICE));
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(ID_FROST_MELON_SLICE), chance);
         }
         // SEEDS
         {
             float chance = 0.3F;
 
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_AMARANTH)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_BARLEY)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_CORN)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_FLAX)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_ONION)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_RADISH)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_RICE)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_SADIROOT)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_SPINACH)));
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_AMARANTH)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_BARLEY)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_CORN)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_FLAX)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_ONION)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_RADISH)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_RICE)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_SADIROOT)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_SPINACH)), chance);
 
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_BELL_PEPPER)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_EGGPLANT)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_GREEN_BEAN)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_PEANUT)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_STRAWBERRY)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_TOMATO)));
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_BELL_PEPPER)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_EGGPLANT)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_GREEN_BEAN)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_PEANUT)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_STRAWBERRY)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_TOMATO)), chance);
 
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_COFFEE)));
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_TEA)));
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_COFFEE)), chance);
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_TEA)), chance);
 
-            ComposterBlock.add(chance, ITEMS.get(seeds(ID_FROST_MELON)));
+            ComposterBlock.COMPOSTABLES.put(ITEMS.get(seeds(ID_FROST_MELON)), chance);
         }
     }
 
-    protected static final ResourceKey<DamageType> SADIROOT_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(ID_THERMAL, "sadiroot"));
+    protected static final ResourceKey<DamageType> SADIROOT_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(ID_THERMAL, "sadiroot"));
 
     // region HELPERS
     private static void registerPlants() {
@@ -146,7 +146,7 @@ public class TCulBlocks {
                         double d0 = Math.abs(entity.getX() - entity.xOld);
                         double d1 = Math.abs(entity.getZ() - entity.zOld);
                         if (d0 >= (double) 0.003F || d1 >= (double) 0.003F) {
-                            entity.hurt(entity.level.damageSources().source(SADIROOT_DAMAGE), 1.0F);
+                            entity.hurt(entity.level().damageSources().source(SADIROOT_DAMAGE), 1.0F);
                         }
                     }
                 }
